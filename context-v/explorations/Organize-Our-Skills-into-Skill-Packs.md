@@ -421,15 +421,22 @@ source of truth, any number of spots**, and the only spots that may hold a copy
 are ones a script fills from the source and nobody edits by hand.
 `astro-knots-mcp`'s `sync-skills.mjs` already works that way.
 
-**There is no separate host for skills.** Every place that lists them indexes
-git repos:
+**Where a skill can be hosted** (web search, 2026-11-28). There are now
+registries that version and serve skills themselves, the way npm serves
+packages, so a skill doesn't need its own GitHub repo:
 
-- **skills.sh / `npx skills`** (Vercel) installs from a GitHub repo, and
-  `npx skills add <owner>/<repo> --skill <name>` takes one skill out of a repo
-  that holds many.
-- **A Claude Code plugin marketplace** is a repo with a
-  `.claude-plugin/marketplace.json` listing as many plugins as you like, and a
-  plugin's `source` can be a subdirectory of another repo (`git-subdir`).
+| Kind | Examples | How it works |
+|---|---|---|
+| Public registries that host the skill | ClawHub (OpenClaw), Tessl (with Snyk scanning), localskills.sh | You publish a skill folder from the CLI with a version; people install it by name |
+| Self-hosted or enterprise registries | iflytek's SkillHub (open source), JFrog Skills Registry, Cloudsmith AI Skills, TrueFoundry | Same, behind your own login; `jf agent skills install <name> --version …` |
+| npm as the registry | `skillpm`, skill-as-npm-package templates | A skill ships as an npm package with semver |
+| Directories that index GitHub | skills.sh / `npx skills` (Vercel), SkillsMP, skilld.dev | Point at a repo; `--skill <name>` takes one skill out of a repo that holds many |
+| Self-published index | agentskills.io discovery index (draft 0.2.0) | A JSON file on your own site listing each skill's URL and a sha256 digest |
+| Harness marketplaces | Claude Code plugin marketplace | A repo with `.claude-plugin/marketplace.json` listing many plugins; a plugin's `source` can be a subdirectory of another repo (`git-subdir`) |
+
+None is the obvious winner yet; one write-up counts three registries where a
+skill on one may not exist on another, and the Agent Skills spec has an open
+proposal (discussion #415) for semver but no versioning standard.
 
 So **packs don't each need a repo.** `lossless-agent-skills` can be the single
 source *and* the marketplace: each pack a folder with its own `plugin.json`,
@@ -440,6 +447,29 @@ fourth option beside A, B and C above, cheaper than all three: **D, one repo,
 packs as folders, every other spot generated.** It also means
 `astro-knots-skills-pack` didn't have to be its own repo; it could fold back
 into a folder here, with the submodule kept or dropped.
+
+**Option E: a Cloudflare Artifacts repo per skill.** Artifacts is git hosting
+built for millions of small repos, so a repo per skill there costs nothing in
+GitHub clutter: one `lossless-agent-skills` namespace, one repo per skill,
+each with its own history, tags and forks (a fork per client could hold that
+client's config). Billing is by operation and storage (10,000 operations and
+1 GB-month free each month), and 130 small repos fit well inside that. What it
+doesn't give us, from `cloudflare-artifacts-interface`:
+
+- **No anonymous read.** Every clone needs a repo token, so outsiders can't
+  `npx skills add` or install a plugin from it. A public catalog still has to
+  be served from somewhere public.
+- **No browsing, issues, or pull requests.** It's storage, not a forge.
+- **Nothing indexes it.** skills.sh and the plugin marketplaces read GitHub
+  or plain git URLs that don't need a token.
+
+So E works as the **source of truth behind** something public: each skill
+versioned in its own Artifacts repo, and a script that builds
+`lossless-agent-skills` on GitHub (or a registry listing) from those repos.
+GitHub then holds one generated repo, not 130. The cost is that script, plus
+a second place to look when something breaks. D gets most of the same result
+with tags inside one repo (`competitive-analysis@1.2.0`), which is how npm
+monorepos version many packages.
 
 ## Open questions
 
