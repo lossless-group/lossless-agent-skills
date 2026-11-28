@@ -64,6 +64,8 @@ Follow `studies/README.md` (the canonical version in each pseudomonorepo) and `s
 
 6. **Promote when it grows.** When a study accumulates more than four or five references, or starts to grow its own tooling (parsers, scripts, visualizations), promote it to its own GitHub repo at `lossless-group/study-<topic-slug>` and make it a single submodule of `ai-labs`. The in-place subdirectory becomes a submodule pointer; the study's nested references stay nested. See `open-specs-and-standards/` as the worked example.
 
+   **Naming rule.** The remote takes the `study-` prefix; the local mount does not. The repo is `lossless-group/study-<slug>`, and it is mounted at `studies/<slug>`. For example, `lossless-group/study-curriculum-design-interoperability-standards` is mounted at `ai-labs/studies/curriculum-design-interoperability-standards`. The prefix keeps study repos grouped and recognizable in the org's repo list; inside `studies/` it would only repeat the folder name.
+
 ## How to extend an existing study
 
 The user may say "add a reference" or "extend the study". Default workflow:
