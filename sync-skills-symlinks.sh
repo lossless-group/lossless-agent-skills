@@ -32,6 +32,11 @@
 #   after editing a skill and it self-corrects; just don't trust it to be
 #   meaningful immediately after a mass checkout.
 #
+# COLLABORATOR REPOS — skills in a repo we mount but don't own (a collaborator's
+# project that pulls in our skills) are project-only. Linking them globally lets
+# them fire in every session. List those repos, relative to the monorepo root,
+# in COLLABORATOR_REPOS below; their skills are never linked.
+#
 # Safe to re-run. Never clobbers a real (non-symlink) entry in ~/.claude/skills.
 # Pass --dry-run to see what would change without touching anything.
 set -euo pipefail
@@ -46,6 +51,15 @@ SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MONO_ROOT="$(cd "$SELF_DIR/../.." && pwd)"
 DEST="$HOME/.claude/skills"
 mkdir -p "$DEST"
+
+# Repos whose own skills stay project-only (see COLLABORATOR REPOS above).
+COLLABORATOR_REPOS=(
+  fantasy-gm
+)
+PRUNE_ARGS=()
+for r in "${COLLABORATOR_REPOS[@]}"; do
+  PRUNE_ARGS+=( -path "$MONO_ROOT/$r" -prune -o )
+done
 
 # Newest mtime of any file in a directory. BSD stat (macOS) and GNU stat differ;
 # support both. Prints 0 if the dir is somehow empty.
@@ -74,7 +88,7 @@ list_candidates() {
       esac
       printf '%s\t%s\t%s\t%s\t%s\n' \
         "$name" "$(dir_mtime "$dir")" "$flavor_rank" "$anchor_rank" "$dir"
-    done < <(find "$MONO_ROOT" \
+    done < <(find "$MONO_ROOT" "${PRUNE_ARGS[@]}" \
                  -type d \( -name node_modules -o -name .git \) -prune -o \
                  -type f -name SKILL.md -print 2>/dev/null \
                | grep -E "/context-v/${flavor}/([^/]+|skill-packs/[^/]+/skills/[^/]+)/SKILL.md$" || true)

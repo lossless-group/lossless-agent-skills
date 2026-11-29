@@ -15,14 +15,14 @@ summary: >-
 status: Open
 publish: true
 date_created: 2026-11-28
-date_modified: 2026-11-28
+date_modified: 2026-11-29
 date_authored_initial_draft: 2026-11-28
 date_authored_current_draft: 2026-11-28
 authors:
   - Michael Staton
 augmented_with:
   - Claude Code on Claude Opus 5.5
-at_semantic_version: 0.0.0.1
+at_semantic_version: 0.0.0.2
 tags:
   - Issue
   - Agent-Skills
@@ -68,15 +68,16 @@ belong in `vc-skill-pack`.
 | `maintain-design-md` | `skill-packs/astro-knots/` | Authoring and maintaining a project's `DESIGN.md` (Google Stitch spec) | Yes |
 | `maintain-design-system-page` | `lossless-agent-skills/` | Building the `/design-system` and `/brand-kit` pages on an Astro Knots site | Yes |
 | `maintain-design-system` | `ai-labs/mcps/event-hog-mcp/kit/skills/` | Keeping a *company's* `DESIGN.md` where an event team's agents can read it, drafted from the company site if missing | Served by event-hog's MCP, not linked |
-| `design-system` | `fantasy-gm/context-v/agent-skills/` | FantasyGM's own UI rules | **Yes, and that's a bug** |
+| `design-system` | `fantasy-gm/context-v/agent-skills/` | FantasyGM's own UI rules (a collaborator's repo) | Was, by mistake. Fixed 2026-11-29 |
 
 Plus the `maintain-design-systems` candidate in `CANDIDATES.md`.
 
-- **`design-system` is the urgent one.** It is FantasyGM-only, but it is linked
-  globally and its description says to use it "before writing or changing ANY
-  UI". It can fire in any project. Rename it `fantasy-gm-design-system` and
-  narrow the description to FantasyGM's `app/` and `splash/`. Better: make it a
-  project skill (`fantasy-gm/.claude/skills/`) so it loads only there.
+- **`design-system` is fixed, with no rename.** FantasyGM is a collaborator's
+  project: it pulls in our astro-knots skills, and its own skills are its own.
+  The leak was ours. `sync-skills-symlinks.sh` scanned the whole tree and
+  linked FantasyGM's skill globally, so it could fire in any project. The
+  script now skips repos listed in `COLLABORATOR_REPOS` (2026-11-29), and the
+  global link is removed. The name stays FantasyGM's to choose.
 - **`maintain-design-system` (event-hog) overlaps `maintain-design-md`.** Both
   maintain a Stitch-spec `DESIGN.md`; event-hog's adds drafting from a website.
   Either rename it `draft-company-design-md`, or fold its drafting steps into
@@ -122,7 +123,7 @@ For each skill:
 ## Done when
 
 - [ ] Decile Hub: three distinct names, each description points at the others
-- [ ] `design-system` no longer loads outside FantasyGM
+- [x] `design-system` no longer loads outside FantasyGM (sync script skips collaborator repos)
 - [ ] event-hog's `maintain-design-system` renamed or folded into `maintain-design-md`
 - [ ] `maintain-design-systems` candidate closed or merged
 - [ ] One `twenty-rest-api` skill with per-instance config, or two prefixed names
