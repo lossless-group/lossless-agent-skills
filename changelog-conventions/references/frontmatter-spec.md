@@ -338,6 +338,11 @@ at_semantic_version: 0.0.1.0      # Four-part epoch.major.minor.patch. Moves wit
 - Used in `releases/` subfolder. The version string the entry announces.
 - Example: `release_version: "1.2.0"` or `release_version: "0.0.0.1"`
 
+### `release_id`
+- Used in `releases/` subfolder. The release ID, `YYYY-MM-DD_NN--v<version>`, which is also the filename (see `filename-conventions.md`).
+- Example: `release_id: "2026-11-21_01--v0.4.0"`
+- Older release notes named `<version>.md` don't have it; don't add it unless the file is renamed.
+
 ### `related`
 - List of `[[wikilinks]]` to related context-v/ docs (the spec this implements, the blueprint this codifies)
 - Helps the aggregator render entries with context

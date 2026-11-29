@@ -6,7 +6,7 @@
 
 ## What rolls up
 
-- **`changelog/`** — every submodule's published ship notes get aggregated into the parent's changelog list. Sorted by date across the merged set, with provenance on each card (which submodule it came from). **Subdirectories of `changelog/` are traversed recursively** — so `<plugin>/changelog/releases/<version>.md` files surface in the same feed at canonical URLs like `<splash>/changelog/<plugin>/releases/<version>`.
+- **`changelog/`** — every submodule's published ship notes get aggregated into the parent's changelog list. Sorted by date across the merged set, with provenance on each card (which submodule it came from). **Subdirectories of `changelog/` are traversed recursively** — so `<plugin>/changelog/releases/<release-id>.md` files (older ones: `<version>.md`) surface in the same feed at canonical URLs like `<splash>/changelog/<plugin>/releases/<release-id>`.
 - **`context-v/`** — same pattern. Specs, blueprints, plans, and chores from submodules show up alongside the parent's own. Grouped by section (specs together, blueprints together) rather than by submodule, with the originating repo as a meta tag on each entry.
 
 ## Two variants — pick by lookup-pattern
@@ -123,7 +123,7 @@ The submodule's `slug` becomes a routable filter — `/changelog?from=image-gin`
 
 ## Releases as a first-class subfolder
 
-Per the `changelog-conventions` skill, version-anchored release narratives go under `<repo>/changelog/releases/<version>.md`. The rollup script walks `changelog/` recursively, so these land at `splash/src/rollup/changelog/<plugin>/releases/<version>.md` and render at URLs like `<splash>/changelog/<plugin>/releases/<version>`.
+Per the `changelog-conventions` skill, version-anchored release narratives go under `<repo>/changelog/releases/<release-id>.md` (`YYYY-MM-DD_NN--v<version>`; notes from before 2026-11-28 are named `<version>.md` and keep their URLs). The rollup script walks `changelog/` recursively, so these land at `splash/src/rollup/changelog/<plugin>/releases/<version>.md` and render at URLs like `<splash>/changelog/<plugin>/releases/<version>`.
 
 The splash's changelog index renders release narratives mixed in with per-day entries, sorted by date. They visually differentiate by their `category: Release` frontmatter and `Release-Narrative` tag — but they don't get their own page unless the splash explicitly carves one out. **If you want a dedicated `/releases` view**, add a new `pages/releases/index.astro` that filters `getCollection('changelog')` by `data.category === 'Release'`. The data is already there; only the page layer is missing.
 

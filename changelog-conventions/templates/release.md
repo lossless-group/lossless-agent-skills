@@ -18,6 +18,7 @@ authors:
 augmented_with:
   - Pi on Claude Sonnet 4.5
 release_version: "X.Y.Z"
+release_id: "YYYY-MM-DD_NN--vX.Y.Z"   # also this file's name: changelog/releases/<release_id>.md. Tags stay vX.Y.Z
 files_changed:
   - path/from/project-root/src/important-file.ts
 tags:
