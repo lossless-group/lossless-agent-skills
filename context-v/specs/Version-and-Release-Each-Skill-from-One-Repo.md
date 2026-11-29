@@ -2,7 +2,7 @@
 type: Specs
 title: "Version and Release Each Skill from One Repo"
 description: "How every skill in lossless-agent-skills gets its own version, release notes, git tag, and install endpoints, while all of them stay in one repo."
-lede: "One repo, a version per skill, and a release ID that says when and what: 2026-11-28_01--v1.3.0."
+lede: "One repo, a version per skill, and a tag per release: competitive-analysis/v1.3.0."
 publish: false
 date_created: 2026-11-28
 date_modified: 2026-11-28
@@ -13,7 +13,7 @@ authors:
   - Michael Staton
 augmented_with:
   - Claude Code on Claude Opus 5.5
-at_semantic_version: 0.0.0.2
+at_semantic_version: 0.0.0.3
 status: Draft
 tags:
   - Spec
@@ -24,10 +24,9 @@ tags:
 summary: >-
   Turns Option B of the "Hosting, Versioning, and Publishing Individual Agent
   Skills" exploration into a build plan. Each skill carries its version in
-  frontmatter, keeps its own changelog/ with release notes named
-  YYYY-MM-DD_NN--vX.Y.Z.md (the context-vigilance-kit release convention,
-  modified to put the date first), and is tagged <skill>/vX.Y.Z (tags stay
-  version-only, as in every Lossless repo).
+  frontmatter, keeps its own changelog/releases/<version>.md (the house
+  release convention from changelog-conventions), and is tagged
+  <skill>/vX.Y.Z.
   A release script cuts the release; CI turns each tag into a GitHub Release
   with a zip, and the splash and a marketplace.json serve each skill at a
   stable address. Unblocks installing one skill, or one pack, at a known
@@ -51,8 +50,6 @@ notes, a tag, a download, and an install command.
 ## Goals
 
 - Every skill has a **version** it carries with it, in its own `SKILL.md`.
-- Every release has a **release ID** that sorts by date and states the
-  version: `YYYY-MM-DD_NN--vX.Y.Z`.
 - Every skill has its **own history**: release notes in its own folder, and
   a tag per release.
 - Each released version has **stable endpoints**: a tag, a GitHub Release, a
@@ -117,26 +114,14 @@ Semver, read for skills as:
 Starting versions: a skill whose `SKILL.md` says it is a draft starts at
 `0.1.0`; every other skill starts at `1.0.0`.
 
-### The release ID
+### Follows the house release convention
 
-```
-YYYY-MM-DD_NN--vX.Y.Z
-2026-11-28_01--v1.3.0
-```
-
-- `YYYY-MM-DD`: the release date.
-- `NN`: the two-digit count of **that skill's** releases on that date,
-  starting at `01`.
-- `--v`: the separator. The version is everything after it, so
-  `${id##*--v}` in shell, or `/--v(.+)$/`, recovers `1.3.0`.
-
-The release ID names the **release note** and titles the **GitHub
-Release**. It is not the tag. Surveyed 2026-11-28 across the 13 repos with a
-`changelog/releases/` folder, every repo tags the bare version (`v0.4.0`,
-`0.6.0`, `v3.2.0.0`) and nobody puts a date in a tag, so skill tags stay
-version-only: `<skill>/vX.Y.Z`. The dated filename is new: the repos use five
-different release-note filenames today, and `changelog-conventions` now
-documents this one as the house style (see "Release entries" there).
+`changelog-conventions` already says how releases work: one note per release
+at `changelog/releases/<version>.md`, named for the version, and a tag that is
+the version. Most of our repos do exactly that (lfm, the four content-farm
+plugins, dididecks-player): `0.11.0.md`, tagged `v0.11.0`. Skills follow the
+same rule, scoped to the skill's folder, with the skill's name in front of
+the tag so tags from different skills don't clash.
 
 ### Where things live
 
@@ -146,15 +131,15 @@ competitive-analysis/
 ├── references/ …
 └── changelog/
     └── releases/
-        ├── 2026-11-28_01--v1.0.0.md
-        └── 2026-12-04_01--v1.3.0.md
+        ├── 1.0.0.md
+        └── 1.3.0.md
 ```
 
 | Thing | Name |
 |---|---|
-| Release notes | `<skill>/changelog/releases/<release-id>.md` |
-| Git tag | `<skill>/vX.Y.Z`, e.g. `competitive-analysis/v1.3.0` (annotated; its message is the release ID) |
-| GitHub Release | Tag as above; title `competitive-analysis 2026-12-04_01--v1.3.0 — <headline>`; body is the release notes |
+| Release notes | `<skill>/changelog/releases/<version>.md`, e.g. `competitive-analysis/changelog/releases/1.3.0.md` |
+| Git tag | `<skill>/vX.Y.Z`, e.g. `competitive-analysis/v1.3.0` (annotated) |
+| GitHub Release | Tag as above; title `competitive-analysis v1.3.0 — <headline>` (the note's `title`); body is the release notes |
 | Zip asset | `competitive-analysis-1.3.0.zip`, attached to that Release |
 
 The repo-level `changelog/` keeps its dated entries as before, and the entry
@@ -166,11 +151,9 @@ Same frontmatter as the kit's release notes, with the skill named:
 
 ```yaml
 ---
-title: "competitive-analysis v1.3.0"
+title: "competitive-analysis v1.3.0 — <headline>"
 skill: competitive-analysis
 release_version: "1.3.0"
-release_id: "2026-12-04_01--v1.3.0"
-previous_release_id: "2026-11-28_01--v1.0.0"
 date_created: 2026-12-04
 publish: true
 tags: [Release, Agent-Skills]
@@ -199,8 +182,7 @@ scripts/release-skill.sh <skill> <major|minor|patch> [--dry-run]
 ```
 
 1. Refuses unless the tree is clean and on `main` (after `git pull`).
-2. Reads `metadata.version`, computes the next version, and the release ID
-   from today's date and the skill's existing release notes for today.
+2. Reads `metadata.version` and computes the next version.
 3. Writes `metadata.version` and a release-note stub listing commits that
    touched `<skill>/` since the skill's last tag (or all commits, for a first
    release). Opens nothing; prints the path so the person or agent fills in
@@ -209,7 +191,7 @@ scripts/release-skill.sh <skill> <major|minor|patch> [--dry-run]
    the annotated tag, pushes `main` and the tag, then brings `development`
    and `master` to the same commit.
 
-`--dry-run` prints the version, release ID, tag, and commit list, and
+`--dry-run` prints the version, note path, tag, and commit list, and
 changes nothing.
 
 ### CI on a tag
@@ -229,21 +211,20 @@ A GitHub Actions workflow on `push: tags: ['*/v*']`:
 ### Phase 1: The convention, written down
 
 Add a "Per-skill releases" section to `changelog-conventions` (version field,
-bump rules, release ID, file and tag names, release-note frontmatter), and a
+bump rules, the `<skill>/changelog/releases/<version>.md` path, the `<skill>/vX.Y.Z` tag), and a
 line in this repo's `CLAUDE.md` pointing at it.
 
-**Done when:** `changelog-conventions/SKILL.md` contains the release ID
-pattern and an example tag, and `grep -n 'release_id' changelog-conventions/SKILL.md`
-finds the frontmatter example.
+**Done when:** `grep -n '<skill>/v' changelog-conventions/SKILL.md` finds the
+per-skill tag example, and the section names the per-skill notes path.
 
 ### Phase 2: The release script
 
 Write `scripts/release-skill.sh` as designed.
 
 **Done when:** `scripts/release-skill.sh competitive-analysis minor --dry-run`
-prints the next version, a release ID matching
-`^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{2}--v[0-9]+\.[0-9]+\.[0-9]+$`, the tag, and
-the commit list, and `git status` shows no changes afterward.
+prints the next version, the note path
+`competitive-analysis/changelog/releases/<version>.md`, the tag
+`competitive-analysis/v<version>`, and the commit list, and `git status` shows no changes afterward.
 
 ### Phase 3: First releases
 
@@ -286,7 +267,7 @@ latest tag, published by CI rather than by hand.
 
 - [ ] Every non-vendored skill at the root has `metadata.version` and at
       least one release
-- [ ] Every release has a note `<skill>/changelog/releases/<release-id>.md`
+- [ ] Every release has a note `<skill>/changelog/releases/<version>.md`
       and a tag `<skill>/vX.Y.Z`, and the two agree on the version
 - [ ] Each tag has a GitHub Release with a zip that excludes private config
 - [ ] One command cuts a release, and a dry run changes nothing
@@ -297,17 +278,11 @@ latest tag, published by CI rather than by hand.
 
 ## Open questions
 
-- [ ] **Does the kit adopt the dated release ID too?** context-vigilance-kit's
-      own releases are `changelog/releases/vX.Y.Z.md` and tag `vX.Y.Z`.
-      Renaming its notes to `YYYY-MM-DD_NN--vX.Y.Z.md` would make one
-      convention everywhere, and since tags stay version-only, its
-      plugin-directory tags wouldn't change. The same goes for the other 12
-      repos with releases. Deferred to each repo's next release.
 - [ ] **Do tools that expect a plain semver tag cope with ours?** jsDelivr's
       `@<ref>` and the marketplace's ref pinning are unverified with a tag
       containing `/`. If one fails, add a second lightweight tag
       `<skill>@<version>` pointing at the same commit. Check in Phase 4.
-- [ ] **Pack versions.** Does a pack get its own release ID, or is its
+- [ ] **Pack versions.** Does a pack get its own release notes and tag, or is its
       plugin `version` just raised whenever a member skill releases? Leaning
       the second until a pack needs its own notes.
 - [ ] **Skills still in product repos** (MemoPop, event-hog, DidiDecks): do

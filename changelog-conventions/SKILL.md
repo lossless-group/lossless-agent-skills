@@ -43,14 +43,12 @@ Every Lossless repo at every level (project, true monorepo, pseudomonorepo) shou
     ├── YYYY-MM-DD_NN.md       # entries
     ├── YYYY-MM-DD_NN.md
     └── releases/              # for product-style projects only
-        ├── 2026-11-10_01--v1.0.0.md
-        └── 2026-11-21_01--v1.1.0.md
+        ├── v1.0.0.md
+        └── v1.1.0.md
 ```
 
 - **Filename:** `YYYY-MM-DD_NN.md` where `NN` is a daily counter (`01`, `02`, ...). ISO date with dashes — always.
-- **`releases/` subfolder:** only for product-style projects with versioned releases. Each release message is named by its **release ID**, `YYYY-MM-DD_NN--v<version>.md` (`NN` counts releases that day; the version is whatever scheme the product uses). Put the same ID in frontmatter as `release_id` beside `release_version`. Standard changelog entries live in `changelog/` proper.
-- **Tags stay the bare version** (`v1.1.0`, or `1.1.0` where a registry needs it to match a manifest). Never put the release ID or a date in a tag. In a repo of separately versioned parts (each skill in `lossless-agent-skills`), notes go in `<part>/changelog/releases/` and tags are `<part>/v1.1.0`.
-- **Older release notes** use other names (`0.6.0.md`, `v0.4.0.md`, …). Leave them; use the release ID from the next release on. Details and the survey: `references/filename-conventions.md`.
+- **`releases/` subfolder:** only for product-style projects with versioned releases. Release messages live there as `<version>.md` (or whatever versioning scheme the product uses). Standard changelog entries live in `changelog/` proper.
 
 ## Mandatory frontmatter (last few months and forward)
 
@@ -151,7 +149,7 @@ A long-running goal: aggregate all changelogs across all Lossless repos via the 
 
 ## Marketing up top, engineering notes as the narrative unfolds
 
-**Every `README.md`, every `changelog/` entry, and every `changelog/releases/<release-id>.md` carries the same discipline: marketing up top, engineering notes as the narrative unfolds.** The opening — lede, Why Care?, What's New? — is marketing-shaped; it has to earn the click and answer "what does this do for me?" The deeper sections — How it Works, Under the Hood, Files Touched — are engineering-shaped; they reward the reader who came for substance with the actual substance. **Both belong in the same document. What differs is sequence.**
+**Every `README.md`, every `changelog/` entry, and every `changelog/releases/<version>.md` carries the same discipline: marketing up top, engineering notes as the narrative unfolds.** The opening — lede, Why Care?, What's New? — is marketing-shaped; it has to earn the click and answer "what does this do for me?" The deeper sections — How it Works, Under the Hood, Files Touched — are engineering-shaped; they reward the reader who came for substance with the actual substance. **Both belong in the same document. What differs is sequence.**
 
 The failure mode this rule fights isn't "too engineering" or "too marketing" — it's mixing them in the wrong order. Engineering details in the lede lose the general audience before they get to the value. Marketing language in the Under the Hood section feels evasive to the engineer who scrolled there specifically for the gnarly bits. **Treat the document as a cascade from broad to specific**, and each audience gets dropped at the right station — and trusts what they read on the way down because the voice matches the depth.
 
@@ -353,4 +351,4 @@ When creating a new entry, start from `templates/entry.md` (standard changelog) 
 - `references/what-counts.md` — heuristics for when an entry is warranted
 - `templates/entry.md`, `templates/release.md` — scaffolds
 - `pseudomonorepos/references/lifecycle-workflow.md` — how changelogs fit the 5-phase loop
-- `pseudomonorepos/references/content-rollup.md` — how a parent splash aggregates `changelog/` (including `changelog/releases/<release-id>.md`) from each submodule into one feed; two reference implementations (`content-farm/splash` via GitHub Content API, `ai-labs/splash` via local filesystem)
+- `pseudomonorepos/references/content-rollup.md` — how a parent splash aggregates `changelog/` (including `changelog/releases/<version>.md`) from each submodule into one feed; two reference implementations (`content-farm/splash` via GitHub Content API, `ai-labs/splash` via local filesystem)
