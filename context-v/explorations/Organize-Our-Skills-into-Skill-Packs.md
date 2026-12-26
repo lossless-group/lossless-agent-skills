@@ -330,8 +330,14 @@ What it settles, and what it doesn't:
   pack should point here for them.
 - **Still copies.** `dididecks-ai` keeps its snapshots of skills owned
   elsewhere, and most have drifted from the originals.
-- **`crawl-fetch-ingest` and `overlay-svg-text` stay here at the root.** Neither
-  is about decks first.
+- **Seven more skills followed the same day.** `convert-images-to-pdf`,
+  `slim-file-sizes`, `crawl-fetch-ingest`, `overlay-svg-text`,
+  `market-capture-analysis`, `timeline-scenario-analysis` and
+  `competitive-analysis` moved in from this repo's root. They had been left here
+  as not about decks first. Michael decided they are part of making a deck.
+- **`vc-skill-pack` changes shape.** Its first pack map listed the three
+  analysis skills and `crawl-fetch-ingest`. If that pack gets made, it should
+  point here for them. MemoPop's own copies of the three have drifted.
 
 The tables below are the 2026-11-27 inventory, from before this move.
 
