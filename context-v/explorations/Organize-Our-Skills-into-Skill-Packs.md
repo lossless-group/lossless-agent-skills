@@ -337,7 +337,9 @@ What it settles, and what it doesn't:
   as not about decks first. Michael decided they are part of making a deck.
 - **`vc-skill-pack` changes shape.** Its first pack map listed the three
   analysis skills and `crawl-fetch-ingest`. If that pack gets made, it should
-  point here for them. MemoPop's own copies of the three have drifted.
+  point here for them. MemoPop's own
+  copies of the three are gone; they lacked the `name` and `description` that let
+  an agent load them.
 
 The tables below are the 2026-11-27 inventory, from before this move.
 
