@@ -2,14 +2,14 @@
 title: "Organize Our Skills into Skill Packs"
 lede: "Forty-odd skills in one flat folder work for us. To work for anyone else, they need to become packs: each one a repo with its own name, audience, and install, living where it's used and mounted here too."
 date_created: 2026-11-22
-date_modified: 2026-11-27
+date_modified: 2026-12-26
 date_authored_initial_draft: 2026-11-22
-date_authored_current_draft: 2026-11-27
+date_authored_current_draft: 2026-12-26
 authors:
   - Michael Staton
 augmented_with:
   - Claude Code on Claude Opus 5.5
-at_semantic_version: 0.0.0.3
+at_semantic_version: 0.0.0.4
 status: Open
 site_uuid: 9ee9f5ec-ecc9-4796-b989-a8ede7deeb3a
 hex_code: plp58x
@@ -310,6 +310,30 @@ The MCP also syncs `build-a-moodboard`, `maintain-design-system-page`,
 `spike-then-refactor-into-components` and `write-site-narrative`, and
 `generate-site-design-variants` is Astro work too. They are candidates for
 this pack; `write-site-narrative` may belong to `content-and-share`.
+
+***
+
+## Second move: `skill-packs/dididecks` (2026-12-26)
+
+[`dididecks-skills-pack`](https://github.com/lossless-group/dididecks-skills-pack)
+is the second pack, and the first one mounted in two places: here at
+`skill-packs/dididecks/`, and in the product that uses it at
+`dididecks-ai/context-v/agent-skills/skill-packs/dididecks/`. It holds
+`remake-deck`, `slide-target`, `deck-iteration-workflow` and
+`setup-new-dddecks-workspace`, each with its history, and it is the first of
+our packs with a plugin manifest.
+
+What it settles, and what it doesn't:
+
+- **Owner rule (Option B).** The DidiDecks pack owns the deck skills. The first
+  pack map listed `remake-deck` and `slide-target` under `vc-skill-pack`; that
+  pack should point here for them.
+- **Still copies.** `dididecks-ai` keeps its snapshots of skills owned
+  elsewhere, and most have drifted from the originals.
+- **`crawl-fetch-ingest` and `overlay-svg-text` stay here at the root.** Neither
+  is about decks first.
+
+The tables below are the 2026-11-27 inventory, from before this move.
 
 ***
 

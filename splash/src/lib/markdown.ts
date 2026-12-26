@@ -23,6 +23,7 @@ const REPO_BLOB = 'https://github.com/lossless-group/lossless-agent-skills/blob/
  */
 const PACK_REPOS: Record<string, string> = {
   'astro-knots': 'https://github.com/lossless-group/astro-knots-skills-pack/blob/main',
+  dididecks: 'https://github.com/lossless-group/dididecks-skills-pack/blob/main',
 };
 
 /** GitHub URL for a repo-relative path, following a skill pack into its own repo. */

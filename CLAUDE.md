@@ -10,7 +10,8 @@ repo, mounted as a submodule at `skill-packs/<pack>/`, with skills at
 `skills/<name>/`. The Astro site skills are in
 [`astro-knots-skills-pack`](https://github.com/lossless-group/astro-knots-skills-pack)
 at `skill-packs/astro-knots/`. Put a new Astro-site skill there, not at the
-root. Unlike the vendored submodules, we own the pack repos: commit inside the
+root. The deck skills are in [`dididecks-skills-pack`](https://github.com/lossless-group/dididecks-skills-pack)
+at `skill-packs/dididecks/`, which `dididecks-ai` mounts too. Unlike the vendored submodules, we own the pack repos: commit inside the
 pack (on `main`), push, then bump the pointer here. Both sync scripts, the
 splash and the context-v-corpus scripts find pack skills; Stow does not, so
 link them by hand on a Stow machine.

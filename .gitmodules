@@ -19,3 +19,6 @@
 [submodule "skill-packs/astro-knots"]
 	path = skill-packs/astro-knots
 	url = https://github.com/lossless-group/astro-knots-skills-pack.git
+[submodule "skill-packs/dididecks"]
+	path = skill-packs/dididecks
+	url = https://github.com/lossless-group/dididecks-skills-pack.git
